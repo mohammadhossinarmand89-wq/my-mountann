@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>روز پدر | کوه من</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <section id="intro" class="intro">
+    <div class="intro-content">
+      <span class="gold-line"></span>
+      <p class="small-title">HAPPY FATHER'S DAY</p>
+      <h1>سلام کوه من</h1>
+      <h2>خسته نباشی...</h2>
+      <p class="intro-description">اینجا چند صفحه از دنیای من است<br>که همه‌چیزش به تو برمی‌گردد.</p>
+      <button class="enter" type="button" onclick="enterSite()">
+        <span>وارد شو</span><span class="enter-line"></span>
+      </button>
+    </div>
+  </section>
+
+  <main id="main" class="main hidden">
+    <header class="header">
+      <span>FATHER'S DAY</span><span class="header-star">✦</span><span>۱۴۰۵</span>
+    </header>
+
+    <section class="welcome">
+      <p class="gold-text">برای قهرمان زندگی من</p>
+      <h1>به دنیای کوچکت خوش آمدی</h1>
+      <p>بعضی آدم‌ها فقط پدر نیستند؛<br>تکیه‌گاه‌اند، امنیت‌اند، خانه‌اند...</p>
+      <div class="divider">✦</div>
+    </section>
+
+    <section class="album-section">
+      <p class="gold-text">OUR MEMORIES</p>
+      <h2>قاب‌هایی از خاطرات ما</h2>
+      <p class="album-hint">برای دیدن خاطرات، روی عکس‌ها کلیک کن</p>
+      <div class="album">
+        <button class="photo-page" type="button" onclick="openPhoto(0)">
+          <img src="photo1.jpg" alt="خاطره اول">
+          <span>یک قاب از خاطراتمان</span>
+        </button>
+        <button class="photo-page" type="button" onclick="openPhoto(1)">
+          <img src="photo2.jpg" alt="خاطره دوم">
+          <span>یکی از هزاران دلیل لبخند من</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="photoViewer" class="photo-viewer" onclick="closePhoto()" aria-label="نمایش عکس">
+      <button class="close-photo" type="button" aria-label="بستن" onclick="closePhoto()">×</button>
+      <img id="fullPhoto" src="" alt="عکس بزرگ">
+    </div>
+
+    <section class="letter-section">
+      <p class="gold-text">A LETTER FOR YOU</p>
+      <h2>چند کلمه از ته قلبم...</h2>
+      <button class="envelope" type="button" onclick="openLetter()" aria-label="باز کردن نامه">
+        <span class="envelope-flap"></span>
+        <span class="envelope-body">✉</span>
+        <span class="envelope-label">برای تو</span>
+      </button>
+      <article id="letter" class="letter hidden">
+        <h3>پدر عزیزم...</h3>
+        <p>
+          نمی‌دانم از کجا شروع کنم... شاید از تمام روزهایی که بی‌صدا برای آرامش من تلاش کردی.
+          <br><br>
+          شاید هیچ‌وقت نتوانم تمام زحمت‌هایت را جبران کنم، اما می‌خواهم بدانی که بودنت یکی از بزرگ‌ترین نعمت‌های زندگی من است.
+          <br><br>
+          ممنونم که همیشه تکیه‌گاهم بودی. ممنونم که کوه زندگی منی.
+          <br><br>
+          دوستت دارم، بیشتر از چیزی که بتوانم با کلمات توضیح بدهم.
+        </p>
+        <div class="letter-sign">با تمام عشق ❤️</div>
+      </article>
+    </section>
+
+    <section class="surprise-section">
+      <div class="divider">✦</div>
+      <p class="gold-text">ONE LAST THING</p>
+      <h2>و اما حرف آخر...</h2>
+      <button class="surprise-box" type="button" onclick="revealSurprise()">
+        <span class="gift-icon">🎁</span>
+        <span>این قسمت رو از دست نده...</span>
+        <small>برای کشف سورپرایز لمس کن</small>
+      </button>
+      <div id="surprise-message" class="hidden">
+        <h1>قهرمان من ❤️</h1>
+        <p>اگر قرار باشد دوباره زندگی کنم،<br>باز هم آرزو می‌کنم فرزند تو باشم.</p>
+        <p class="final-text">روزت مبارک، کوه استوار زندگی من.</p>
+        <div class="stars">✦ ✧ ✦</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>ساخته شده با عشق، برای بهترین پدر دنیا</p><span>❤️</span>
+    </footer>
+  </main>
+
+  <button id="musicControl" class="music-control hidden" type="button" onclick="toggleMusic()" aria-label="پخش یا توقف موسیقی">♫</button>
+  <script src="script.js"></script>
+</body>
+</html>
