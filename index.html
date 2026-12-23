@@ -1,120 +1,252 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>روز پدر | کوه من</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-  <audio id="music" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
+\<!DOCTYPE html>
 
-  <section id="intro" class="intro">
-    <div class="intro-content">
-      <span class="gold-line"></span>
-      <p class="small-title">HAPPY FATHER'S DAY</p>
-      <h1>سلام کوه من</h1>
-      <h2>خسته نباشی...</h2>
-      <p class="intro-description">اینجا چند صفحه از دنیای من است<br>که همه‌چیزش به تو برمی‌گردد.</p>
-      <button class="enter" type="button" onclick="enterSite()">
-        <span>وارد شو</span><span class="enter-line"></span>
-      </button>
+\<html lang="fa" dir="rtl">
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+&#x20;   \<title>روز پدر | کوه من\</title>
+&#x20;   \<link rel="stylesheet" href="style.css">
+&#x20;   \<link href="[https://fonts.googleapis.com/css2?family=Vazirmatn\:wght@300;400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Vazirmatn\:wght@300;400;500;600;700;800\&display=swap)" rel="stylesheet">
+\</head>
+
+\<body>
+
+\<audio id="music" loop>     \<source src="music.mp3" type="audio/mpeg"> \</audio>
+
+\<!-- صفحه ورود -->
+
+\<section id="intro" class="intro">     \<div class="intro-content">         \<p class="english">HAPPY FATHER'S DAY\</p>         \<div class="gold-line">\</div>
+
+```
+    <h1>سلام کوه من</h1>
+    <h2>خسته نباشی...</h2>
+
+    <p class="intro-text">
+        اینجا چند صفحه از دنیای من است<br>
+        که همه‌چیزش به تو برمی‌گردد.
+    </p>
+
+    <button onclick="enterSite()" class="enter-btn">
+        ورود به دنیای من
+        <span>✦</span>
+    </button>
+</div>
+```
+
+\</section>
+
+\<!-- محتوای اصلی -->
+
+\<main id="main" class="hidden">
+
+```
+<header>
+    <span>FATHER'S DAY</span>
+    <span>✦ ۱۴۰۵ ✦</span>
+</header>
+
+<!-- خوشامدگویی -->
+<section class="welcome section">
+    <p class="gold">برای قهرمان زندگی من</p>
+    <h1>به دنیای کوچکت خوش آمدی</h1>
+
+    <p>
+        بعضی آدم‌ها فقط پدر نیستند؛<br>
+        تکیه‌گاه‌اند، امنیت‌اند، خانه‌اند...
+    </p>
+
+    <div class="ornament">✦ ✧ ✦</div>
+</section>
+
+<!-- آلبوم خاطرات -->
+<section class="section memories">
+
+    <p class="gold">OUR MEMORIES</p>
+    <h2>قاب‌هایی از خاطرات ما</h2>
+
+    <p class="description">
+        برای دیدن خاطرات، روی عکس‌ها کلیک کن.
+    </p>
+
+    <div class="album">
+
+        <div class="photo-card" onclick="openPhoto('photo1.jpg')">
+            <img src="photo1.jpg" alt="خاطره اول">
+            <p>یک قاب از خاطراتمان</p>
+        </div>
+
+        <div class="photo-card" onclick="openPhoto('photo2.jpg')">
+            <img src="photo2.jpg" alt="خاطره دوم">
+            <p>یکی از هزاران دلیل لبخند من</p>
+        </div>
+
+        <div class="photo-card" onclick="openPhoto('photo3.jpg')">
+            <img src="photo3.jpg" alt="کوه">
+            <p>کوه استوار زندگی من</p>
+        </div>
+
     </div>
-  </section>
 
-  <main id="main" class="main hidden">
-    <header class="header">
-      <span>FATHER'S DAY</span><span class="header-star">✦</span><span>۱۴۰۵</span>
-    </header>
+</section>
 
-    <section class="welcome">
-      <p class="gold-text">برای قهرمان زندگی من</p>
-      <h1>به دنیای کوچکت خوش آمدی</h1>
-      <p>بعضی آدم‌ها فقط پدر نیستند؛<br>تکیه‌گاه‌اند، امنیت‌اند، خانه‌اند...</p>
-      <div class="divider">✦</div>
-    </section>
+<!-- نمایش بزرگ عکس -->
+<div id="photoViewer" class="photo-viewer" onclick="closePhoto()">
+    <span class="close">×</span>
+    <img id="fullPhoto" src="" alt="عکس خاطره">
+</div>
 
-    <section class="album-section">
-      <p class="gold-text">OUR MEMORIES</p>
-      <h2>قاب‌هایی از خاطرات ما</h2>
-      <p class="album-hint">برای دیدن خاطرات، روی عکس‌ها کلیک کن</p>
-      <div class="album">
-        <button class="photo-page" type="button" onclick="openPhoto(0)">
-          <img src="photo1.jpg" alt="خاطره اول">
-          <span>یک قاب از خاطراتمان</span>
-        </button>
-        <button class="photo-page" type="button" onclick="openPhoto(1)">
-          <img src="photo2.jpg" alt="خاطره دوم">
-          <span>یکی از هزاران دلیل لبخند من</span>
-        </button>
-      </div>
-    </section>
+<!-- بخش قدردانی -->
+<section class="section appreciation">
 
-    <div id="photoViewer" class="photo-viewer" onclick="closePhoto()" aria-label="نمایش عکس">
-      <button class="close-photo" type="button" aria-label="بستن" onclick="closePhoto()">×</button>
-      <img id="fullPhoto" src="" alt="عکس بزرگ">
+    <p class="gold">MY HERO</p>
+    <h2>چیزهایی که از تو یاد گرفتم</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>✦</span>
+            <h3>قدرت</h3>
+            <p>یاد گرفتم حتی در سخت‌ترین روزها هم باید محکم ایستاد.</p>
+        </div>
+
+        <div class="card">
+            <span>✧</span>
+            <h3>مسئولیت</h3>
+            <p>یاد گرفتم برای عزیزانم باید از تمام وجودم تلاش کنم.</p>
+        </div>
+
+        <div class="card">
+            <span>✦</span>
+            <h3>امید</h3>
+            <p>یاد گرفتم هیچ‌وقت برای ساختن آینده بهتر دست از تلاش نکشم.</p>
+        </div>
+
     </div>
 
-    <section class="letter-section">
-      <p class="gold-text">A LETTER FOR YOU</p>
-      <h2>چند کلمه از ته قلبم...</h2>
-      <button class="envelope" type="button" onclick="openLetter()" aria-label="باز کردن نامه">
-        <span class="envelope-flap"></span>
-        <span class="envelope-body">✉</span>
-        <span class="envelope-label">برای تو</span>
-      </button>
-     <article id="letter" class="letter hidden">
-  <h3>بابای عزیزم ❤️</h3>
+</section>
 
-  <p>
-    شاید هیچ‌وقت نتونسته باشم اون‌طور که باید، ازت تشکر کنم؛
-    برای تمام زحمت‌هایی که کشیدی، برای روزهایی که خسته بودی اما باز هم کنارم موندی و برای تمام وقت‌هایی که بی‌صدا حواست به من بود.
-    <br><br>
+<!-- نامه -->
+<section class="section letter-section">
 
-    بابا، می‌دونم شاید همیشه به زبون نیارم، اما خیلی چیزها رو از تو یاد گرفتم.
-    از صبوری‌ات، از تلاش‌هات و از اینکه هیچ‌وقت برای خانواده‌ات کم نذاشتی.
-    <br><br>
+    <p class="gold">A LETTER FOR YOU</p>
+    <h2>چند کلمه از ته قلبم...</h2>
 
-    می‌خوام بدونی هرچقدر هم بزرگ بشم، باز هم به بودنت افتخار می‌کنم و همیشه به داشتن پدری مثل تو می‌بالم.
-    امیدوارم یه روزی بتونم ذره‌ای از تمام خوبی‌هات رو جبران کنم و باعث افتخارت باشم.
-    <br><br>
+    <div class="envelope" onclick="openLetter()">
+        <div class="envelope-icon">✉</div>
+        <p>برای تو</p>
+        <small>برای باز کردن نامه لمس کن</small>
+    </div>
 
-    ممنونم که پناه منی، که تکیه‌گاه منی و که همیشه می‌تونم بهت افتخار کنم.
-  </p>
+    <article id="letter" class="letter hidden">
 
-  <div class="letter-sign">
-    دوستت دارم، کوه من. ❤️
-  </div>
-      </article>
-    </section>
+        <h3>سلام کوه من...</h3>
 
-    <section class="surprise-section">
-      <div class="divider">✦</div>
-      <p class="gold-text">ONE LAST THING</p>
-      <h2>و اما حرف آخر...</h2>
-      <button class="surprise-box" type="button" onclick="revealSurprise()">
-        <span class="gift-icon">🎁</span>
-        <span>این قسمت رو از دست نده...</span>
+        <p>
+            سلام کوه من، خسته نباشی.
+
+            <br><br>
+
+            ممنونم بابت تمام زحمت‌هایی که برای من و خانواده‌مون می‌کشی؛
+            بابت تمام روزهایی که خسته‌ای اما باز هم برای آرامش ما تلاش می‌کنی.
+
+            <br><br>
+
+            شاید همیشه نتونسته باشم اون‌طور که باید ازت تشکر کنم،
+            اما می‌خوام بدونی که تمام تلاش‌هات رو می‌بینم
+            و از ته قلبم قدردانتم.
+
+            <br><br>
+
+            قول می‌دم تمام تلاشم رو بکنم تا روزی بتونم
+            گوشه‌ای از زحمت‌هات رو جبران کنم
+            و باعث افتخارت باشم.
+
+            <br><br>
+
+            ممنونم که پیشمی و همیشه تکیه‌گاه منی.
+
+            دوستت دارم، بیشتر از چیزی که بشه با کلمه‌ها گفت.
+
+        </p>
+
+        <div class="letter-sign">
+            با تمام عشق ❤️
+        </div>
+
+    </article>
+
+</section>
+
+<!-- قول -->
+<section class="section promise">
+
+    <p class="gold">MY PROMISE</p>
+    <h2>یک قول از طرف من</h2>
+
+    <div class="promise-box">
+        قول می‌دم برای آینده‌ام تمام تلاشم رو بکنم،
+        به آرزوهام برسم و روزی باعث افتخارت باشم.
+
+        <br><br>
+
+        می‌خوام تمام زحمت‌هایی که برام کشیدی
+        یه روز با موفقیت‌هام جواب بدم.
+    </div>
+
+</section>
+
+<!-- سورپرایز -->
+<section class="section surprise">
+
+    <p class="gold">ONE LAST THING</p>
+    <h2>و اما حرف آخر...</h2>
+
+    <div class="gift" onclick="revealSurprise()">
+        <div class="gift-icon">🎁</div>
+        <p>این قسمت رو از دست نده...</p>
         <small>برای کشف سورپرایز لمس کن</small>
-      </button>
-      <div id="surprise-message" class="hidden">
+    </div>
+
+    <div id="surpriseMessage" class="hidden surprise-message">
+
         <h1>قهرمان من ❤️</h1>
-        <p>اگر قرار باشد دوباره زندگی کنم،<br>باز هم آرزو می‌کنم فرزند تو باشم.</p>
-        <p class="final-text">روزت مبارک، کوه استوار زندگی من.</p>
-        <div class="stars">✦ ✧ ✦</div>
-      </div>
-    </section>
 
-    <footer>
-      <p>ساخته شده با عشق، برای بهترین پدر دنیا</p><span>❤️</span>
-    </footer>
-  </main>
+        <p>
+            اگر قرار باشد دوباره زندگی کنم،
+            <br>
+            باز هم آرزو می‌کنم فرزند تو باشم.
+        </p>
 
-  <button id="musicControl" class="music-control hidden" type="button" onclick="toggleMusic()" aria-label="پخش یا توقف موسیقی">♫</button>
-  <script src="script.js"></script>
-</body>
-</html>
+        <h3>روزت مبارک، کوه استوار زندگی من.</h3>
+
+        <div class="ornament">✦ ✧ ✦</div>
+
+    </div>
+
+</section>
+
+<!-- پایان -->
+<footer>
+
+    <p>ممنونم برای تمام چیزهایی که شاید هیچ‌وقت به زبان نیاوردم.</p>
+
+    <div class="footer-heart">❤️</div>
+
+    <div class="signature">
+        از طرف محمد حسین
+        <span>♥</span>
+    </div>
+
+</footer>
+```
+
+\</main>
+
+\<!-- کنترل موسیقی -->
+
+\<button id="musicControl" class="music-control hidden" onclick="toggleMusic()">     ♫ \</button>
+
+\<script src="script.js">\</script>
+
+\</body>
+\</html>
